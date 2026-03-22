@@ -1,0 +1,49 @@
+## Kubernetes CronJob Scheduling:
+
+📄 1. Create the CronJob YAML
+vi xfusion-cronjob.yaml
+
+Paste the corrected version:
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: xfusion
+spec:
+  schedule: "*/12 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: cron-xfusion
+            image: httpd:latest
+            command:
+              - /bin/sh
+              - -c
+              - "echo Welcome to xfusioncorp!"
+          restartPolicy: OnFailure
+🚀 2. Apply the CronJob
+kubectl apply -f xfusion-cronjob.yaml
+
+Expected output:
+
+cronjob.batch/xfusion created
+✅ 3. Verification Steps
+🔍 Check CronJob
+kubectl get cronjob xfusion
+🔍 Check Jobs created by CronJob
+kubectl get jobs
+🔍 Check Pods
+kubectl get pods
+🔍 Check Logs (Important for validation)
+kubectl logs <pod-name>
+
+
+
+Using multi-line format:
+
+command:
+  - /bin/sh
+  - -c
+  - "echo Welcome to xfusioncorp!"
